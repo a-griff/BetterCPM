@@ -146,7 +146,11 @@ DC_FDFOK:                               ; accept FDF capability
         JP NC,DC_UNSUPPORTED
         LD B,A
         LD A,(IX+19)
+        IFDEF DC_MAXSZ
+        CP DC_MAXSZ                     ; platform sector buffer is smaller
+        ELSE
         CP 4
+        ENDIF
         JP NC,DC_UNSUPPORTED
         LD C,A
         LD HL,0

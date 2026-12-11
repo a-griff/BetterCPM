@@ -77,6 +77,11 @@ PIOA            EQU     0E0H            ; bit 0 = FDC INTRQ (command complete)
 DMA_ENABLE      EQU     087H
 DMA_RESET       EQU     0C3H
 
+; Largest physical sector-size code the BIOS sector buffer can hold, plus one.
+; The buffer is F400H-F5FFH (512 bytes, code 2); F600H is the platform
+; extension, so code 3 (1,024 bytes) is refused by config.mac and disk.mac.
+DC_MAXSZ        EQU     3
+
 ; -------------------------------------------------------------------------------
 ; Z80 SIO (two serial ports) and CTC (baud rates, clock)
 ; -------------------------------------------------------------------------------

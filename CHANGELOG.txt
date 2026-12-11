@@ -1,0 +1,59 @@
+BetterCP/M for the TRS-80 Model II - Port Changelog
+===================================================
+
+Changes are recorded by date, newest first. These dates track the Model II
+port only and are independent of the upstream BetterCP/M OS version and its
+release readiness.
+
+
+2026-12-10
+----------
+Fixes for issues raised in upstream review of commit e24f4b5.
+
+* Disk: 1,024-byte physical sectors are now refused on the Model II.
+  The BIOS sector buffer is F400H-F5FFH (512 bytes) and the platform
+  extension starts at F600H, so a 1,024-byte read would have overwritten
+  the extension. hardware.inc defines DC_MAXSZ; CONFIG (src/bios/config.mac)
+  uses it when defined and keeps the old limit on other platforms. The
+  Model II disk driver checks again in DC_SETSIZE, which every mapped size
+  passes, so a size supplied by FDF.RSX cannot bypass CONFIG. The FM
+  boot-track path now reuses DC_SETSIZE to pay for the check
+  (disk driver: 938 of 942 bytes).
+
+* Disk: DC_ERR now resets the Z80 DMA as well as aborting the FDC, so
+  transfer and format timeouts, retries and seek failures all leave both
+  devices inactive. Previously a timeout left the DMA enabled until the
+  next transfer reprogrammed it.
+
+* Serial: port A receive (XAWAIT) now tests for an empty ring and raises
+  RTS with interrupts disabled, closing a stale-check window. Timing
+  analysis shows the window could not cause a flow-control failure, but
+  the fix costs no bytes. Interrupts are re-enabled on both paths.
+
+Status: assembled with z80pack z80asm and within all region limits.
+Boot testing under trs80gp and the CP/M 2.2 Compatibility Suite are
+pending; no disk image with these fixes has been published yet.
+
+
+2026-10-29
+----------
+First published state of the port (branch trs80m2, commit e24f4b5).
+
+* Boot: stage-one loader for the Model II boot ROM; system package on
+  an 8-inch, 77-track, single-sided disk with an FM boot track and MFM
+  data tracks (584K system disk), written as an ImageDisk (.imd) image.
+* Disk: FD1791 driver with all transfers through the Z80 DMA; 3:1 MFM
+  interleave; one-sector BIOS cache in free RAM at F400H; Model II 8-inch
+  format catalogue (M2DISK.FDF); read access to Pickles & Trout disks.
+* SYSGEN, CONFIG and DUP adapted to the Model II system layout; DUP
+  formats Model II 8-inch disks.
+* Console and scrolling for the 80x24 display.
+* Clock: software clock (M2CLK.RSX) on CTC channel 3, calendar-date
+  TIME /SET; RSX loading fix.
+* Serial: ports A and B in a platform extension at F600H (interrupt-driven
+  receive ring with RTS flow control on port A), routed to TTY:, UC1:,
+  RDR:, PUN: and LST:.
+* Tools: build_trs80m2_image.py, build_trs80m2_stage1.py,
+  build_trs80m2_ext.py, build_m2clk_rsx.py, mkm2imd.pl and the trs80gp
+  boot test script test_trs80m2.sh.
+* Docs: Model II compatibility rules and 8-inch system disk definition.

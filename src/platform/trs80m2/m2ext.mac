@@ -196,16 +196,21 @@ XAWAIT: LD      A,(XHEAD)               ; the interrupt fills the ring
         INC     A
         OR      LOW MX_RING             ; ring indexes run C0H-FFH
         LD      (XTAIL),A
+  ; Test for an empty ring and raise RTS as one step: with interrupts off, no
+  ; byte can arrive between the test and the WR5 write. (MX_SISR lowers RTS
+  ; only at MX_HIGH bytes, which a few-T-state gap could never reach, but
+  ; this way there is no stale result at all.) Interrupts are back on along
+  ; both paths; port A receive depends on them in any case.
+        DI
         LD      HL,XHEAD
         CP      (HL)
         JR      NZ,XAGOT
-        DI                              ; ring empty: make sure RTS is on
-        LD      A,5
+        LD      A,5                     ; ring empty: make sure RTS is on
         OUT     (SIOACTL),A
         LD      A,(XCFGW5)
         OUT     (SIOACTL),A
-        EI
-XAGOT:  LD      A,B
+XAGOT:  EI
+        LD      A,B
         RET
 XBIN:   IN      A,(SIOBCTL)
         AND     1

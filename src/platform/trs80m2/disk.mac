@@ -365,6 +365,13 @@ DC_MAPPED:                              ; publish mapped transfer
         LD A,(IX+18)
 
 DC_SETSIZE:                             ; set transfer size
+  ; Every mapped size passes here (uniform, FDF.RSX and the FM boot track;
+  ; DC_RAW fixes 512). The BIOS buffer ends at F5FFH, below the platform
+  ; extension, so a size it cannot hold fails the mapping before any byte is
+  ; inverted or moved. CONFIG refuses such profiles too, but FDF.RSX mapping
+  ; returns its own size code.
+        CP DC_MAXSZ
+        JR NC,DC_MAPBAD
         LD (DC_SIZE),A
         LD A,(IX+19)
         LD (DC_FLAGS),A
@@ -380,12 +387,7 @@ DC_FM0:                                 ; map cylinder 0 record to FM sector
         INC A
         LD (BIO_PSEC),A
         XOR A                           ; 128-byte sectors; DC_SEEK selects FM
-        LD (DC_SIZE),A
-        LD A,(IX+19)
-        LD (DC_FLAGS),A
-        POP IX
-        XOR A
-        RET
+        JR DC_SETSIZE
 
 DC_MAPBAD:                              ; reject invalid mapping
         POP IX
@@ -494,8 +496,8 @@ DC_DWT:
         LD A,D
         OR E
         JR NZ,DC_DWT
-        DJNZ DC_DWT                     ; timeout: the next program resets the DMA
-        JR DC_ERR
+        DJNZ DC_DWT
+        JR DC_ERR                       ; timeout: DC_ERR stops the DMA as well
 
 DC_DEND:                                ; command complete: stop the DMA
         LD A,DMA_RESET
@@ -570,6 +572,11 @@ DC_WAITL:                               ; poll controller busy state
 ; -------------------------------------------------------------------------------
 
 DC_ERR:                                 ; return controller error
+  ; Every failure (transfer or format timeout, retry, seek) leaves the DMA
+  ; reset as well as the FDC aborted. Force Interrupt only drops DRQ: the DMA
+  ; would otherwise stay enabled mid-count until the next program.
+        LD A,DMA_RESET
+        OUT (DMAPORT),A
         LD A,0D1H
         LD (DC_LAST),A                  ; failed seek/restore leaves position untrusted
         OUT (FDCCOMMAND),A

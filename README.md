@@ -16,7 +16,7 @@ It builds on the CP/M 2.2-compatible BetterCP/M operating system developed by [C
 
 This is a development port, not a claim that the Model II platform has completed upstream release qualification.
 
-BetterCP/M's upstream OS version and its release readiness are independent of this port's `v.05` designation.
+Changes to the port are recorded by date in [`CHANGELOG.txt`](CHANGELOG.txt). These dates are independent of BetterCP/M's upstream OS version and its release readiness.
 
 ## TRS-80 Model II Support
 
@@ -65,9 +65,9 @@ For the exact build sequence, prerequisites, command-line options, and current l
 
 The Model II image is distributed as an **ImageDisk (`.imd`)** artifact.
 
-The versioned `v.05` image is named:
+Images are named by build date, for example:
 
-`BetterCPM-Model2-77T-SS-System-584K-v.05.imd`
+`BetterCPM-Model2-77T-SS-System-584K-2026-12-10.imd`
 
 Check this repository's [Releases](https://github.com/a-griff/BetterCPM/releases) for published images.
 
