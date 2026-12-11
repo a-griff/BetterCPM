@@ -10,7 +10,6 @@ It builds on the CP/M 2.2-compatible BetterCP/M operating system developed by [C
 
 ## Project Status
 
-- **Model II port version:** `v.05`
 - **Port source:** [`src/platform/trs80m2/`](src/platform/trs80m2/)
 - **Source branch:** [`trs80m2`](https://github.com/a-griff/BetterCPM/tree/trs80m2)
 - **Upstream project:** [CPMArchives/BetterCPM](https://github.com/CPMArchives/BetterCPM)
