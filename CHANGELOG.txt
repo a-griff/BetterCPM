@@ -6,6 +6,13 @@ port only and are independent of the upstream BetterCP/M OS version and its
 release readiness.
 
 
+2026-12-11
+----------
+* Added the Disk Images directory with a bootable Model II system disk,
+  BetterCPM-Model2-77T-SS-System-584K-2026-12-11.imd, built from the
+  2026-12-10 sources. README points to it.
+
+
 2026-12-10
 ----------
 Fixes for issues raised in upstream review of commit e24f4b5.

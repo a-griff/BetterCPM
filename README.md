@@ -6,6 +6,8 @@ This fork adds support for the **Radio Shack TRS-80 Model II**, including its 8-
 
 It builds on the CP/M 2.2-compatible BetterCP/M operating system developed by [CPMArchives](https://github.com/CPMArchives).
 
+**Bootable disk images:** ready-to-use Model II boot disks (ImageDisk `.imd`) are in the [`Disk Images`](Disk%20Images/) directory.
+
 **You are viewing the Model II port.** The upstream project is maintained separately; this fork retains its `main` branch for upstream synchronization.
 
 ## Project Status
@@ -48,6 +50,7 @@ See the disk documentation for exact sector geometry, reserved tracks, and capac
 
 | Location | Contents |
 | --- | --- |
+| [`Disk Images/`](Disk%20Images/) | Bootable Model II disk images (`.imd`), named by build date |
 | [`src/platform/trs80m2/`](src/platform/trs80m2/) | Model II boot, disk, console, clock, and extension sources |
 | [`src/bios/`](src/bios/) | Shared BIOS and integration code |
 | [`src/utilities/`](src/utilities/) | BetterCP/M utilities, including Model II adaptations |
@@ -65,13 +68,11 @@ For the exact build sequence, prerequisites, command-line options, and current l
 
 The Model II image is distributed as an **ImageDisk (`.imd`)** artifact.
 
-Images are named by build date, for example:
+Bootable images are in the [`Disk Images`](Disk%20Images/) directory at the root of this branch. They are named by build date, for example:
 
-`BetterCPM-Model2-77T-SS-System-584K-2026-12-10.imd`
+`BetterCPM-Model2-77T-SS-System-584K-2026-12-11.imd`
 
-Check this repository's [Releases](https://github.com/a-griff/BetterCPM/releases) for published images.
-
-If none is attached, the source and build tools are available in this branch. The filename above does not imply that the binary is already downloadable from GitHub.
+To build your own instead, use the source and build tools in this branch.
 
 ## Compatibility
 
